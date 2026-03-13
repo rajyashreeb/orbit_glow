@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orbit Glow - AI Skincare Analyzer</title>
+    <meta name="description" content="Analyze your skin health and get personalized routines and product recommendations using AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i> Orbit Glow
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        <nav>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#routine">Routine</a>
+            <a href="#products">Products</a>
+            <a href="#nutrition">Nutrition</a>
+            <a href="#treatments">Treatments</a>
+            <a href="#daily-updates">Daily Tips</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Landing & Upload Section -->
+        <section class="hero-section" id="analyzer">
+            <div class="hero-content">
+                <h1>AI Personalized Skincare Analyzer</h1>
+                <p class="tagline">Know Your Skin. Unlock Your Glow</p>
+                <p>Upload a clear photo of your face, and our advanced AI will instantly analyze your skin type, identify concerns, and curate a personalized skincare routine just for you.</p>
+                
+                <div class="upload-container" id="upload-container">
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                    <div class="upload-area" id="upload-area">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3>Upload Your Photo</h3>
+                        <p>Drag & drop or click to browse</p>
+                        <p class="upload-hint">Please upload a clear photo of your face</p>
+                        <button class="btn-primary" onclick="document.getElementById('image-upload').click()">Choose File</button>
+                    </div>
+                    <div class="preview-area hidden" id="preview-area">
+                        <img id="image-preview" src="" alt="Skin Preview">
+                        <div class="validation-message hidden" id="validation-message">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <p>This doesn't appear to be a face photo. Please upload a clear image of your face for accurate analysis.</p>
+                        </div>
+                        <div class="preview-actions">
+                            <button class="btn-secondary" id="reupload-btn">Upload Different Photo</button>
+                            <button class="btn-primary" id="analyze-btn">Analyze Skin</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loader -->
+                <div class="loader-container hidden" id="loader">
+                    <div class="spinner"></div>
+                    <p>Analyzing your skin... Looking for concerns... Formulating routine...</p>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Using a nice Unsplash image for the hero -->
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600" alt="Skincare Products" class="hero-img">
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results">
+            <div class="section-header">
+                <h2>Your Skin Analysis</h2>
+                <p>Based on our AI evaluation of your photo</p>
+                <button class="btn-primary pdf-btn" id="download-full-analysis-pdf">
+                    <i class="fa-solid fa-file-pdf"></i> Save Full Analysis as PDF
+                </button>
+            </div>
+            
+            <div class="results-grid">
+                <div class="result-card score-card">
+                    <div class="circular-progress">
+                        <span class="progress-value" id="health-score">0%</span>
+                    </div>
+                    <h3>Skin Health Score</h3>
+                    <p>Overall wellness and clarity</p>
+                </div>
+                
+                <div class="result-card type-card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3>Skin Type</h3>
+                    <h2 id="skin-type">Combination</h2>
+                    <p id="skin-type-desc">Oily T-zone, normal to dry cheeks</p>
+                </div>
+                
+                <div class="result-card concerns-card">
+                    <i class="fa-solid fa-notes-medical"></i>
+                    <h3>Detected Concerns</h3>
+                    <ul class="concerns-list" id="concerns-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="result-card detailed-analysis-card">
+                    <i class="fa-solid fa-microscope"></i>
+                    <h3>Detailed Analysis</h3>
+                    <div class="skin-issues-grid" id="skin-issues-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Routine Section -->
+        <section class="routine-section hidden" id="routine">
+            <div class="section-header">
+                <h2>Your Personalized Routine</h2>
+                <p>Step-by-step regimen tailored for your skin</p>
+            </div>
+            
+            <div class="routine-container">
+                <div class="routine-card am-routine">
+                    <div class="routine-header">
+                        <i class="fa-regular fa-sun"></i>
+                        <h3>Morning Routine (AM)</h3>
+                    </div>
+                    <ul class="routine-steps" id="am-routine">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="routine-card pm-routine">
+                    <div class="routine-header">
+                        <i class="fa-regular fa-moon"></i>
+                        <h3>Night Routine (PM)</h3>
+                    </div>
+                    <ul class="routine-steps" id="pm-routine">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Section -->
+        <section class="products-section hidden" id="products">
+            <div class="section-header">
+                <h2>Recommended Products</h2>
+                <p>Hand-picked solutions for your specific needs</p>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- Treatments & Home Remedies Section -->
+        <section class="treatments-section hidden" id="treatments">
+            <div class="section-header">
+                <h2>Treatments & Home Remedies</h2>
+                <p>Natural solutions and professional treatments for your skin concerns</p>
+            </div>
+            
+            <div class="treatments-container">
+                <div class="treatment-card home-remedies">
+                    <div class="treatment-header">
+                        <i class="fa-solid fa-mortar-pestle"></i>
+                        <h3>Home Remedies</h3>
+                    </div>
+                    <ul class="treatment-list" id="home-remedies-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="treatment-card professional-treatments">
+                    <div class="treatment-header">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <h3>Professional Treatments</h3>
+                    </div>
+                    <ul class="treatment-list" id="professional-treatments-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="diy-masks-section">
+                <h3>DIY Face Masks</h3>
+                <div class="masks-grid" id="masks-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Updates Section -->
+        <section class="daily-updates-section" id="daily-updates">
+            <div class="section-header">
+                <h2>Daily Skin Tips</h2>
+                <p>Fresh advice for your skincare journey every day</p>
+            </div>
+            
+            <div class="daily-updates-container">
+                <div class="daily-card tip-of-day">
+                    <div class="daily-header">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <h3>Tip of the Day</h3>
+                        <span class="date-badge" id="current-date"></span>
+                    </div>
+                    <div class="tip-content" id="daily-tip">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                
+                <div class="daily-card weather-skin">
+                    <div class="daily-header">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <h3>Weather & Skin</h3>
+                    </div>
+                    <div class="weather-tip" id="weather-tip">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weekly-focus">
+                <h3>This Week's Focus</h3>
+                <div class="focus-content" id="weekly-focus-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Nutrition Section -->
+        <section class="nutrition-section hidden" id="nutrition">
+            <div class="section-header">
+                <h2>Nutrition for Healthy Skin</h2>
+                <p>Foods that nourish your skin from within</p>
+            </div>
+            
+            <div class="nutrition-container">
+                <div class="nutrition-card foods-to-eat">
+                    <div class="nutrition-header">
+                        <i class="fa-solid fa-carrot"></i>
+                        <h3>Foods to Eat</h3>
+                    </div>
+                    <ul class="nutrition-list" id="foods-eat-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="nutrition-card foods-to-avoid">
+                    <div class="nutrition-header">
+                        <i class="fa-solid fa-ban"></i>
+                        <h3>Foods to Avoid</h3>
+                    </div>
+                    <ul class="nutrition-list" id="foods-avoid-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="nutrients-section">
+                <h3>Key Nutrients for Your Skin</h3>
+                <div class="nutrients-grid" id="nutrients-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Orbit Glow Personalized Skincare. All rights reserved.</p>
+        <p class="authors">Created by Aditya Patil, Akhilesh Jain, Nisarga M Jain, Rajyashree B D</p>
+    </footer>
+
+    <!-- Full Analysis Container for PDF Generation -->
+    <div id="full-analysis-container" style="font-family: Arial, sans-serif; color: #000; background: #fff; padding: 30px; line-height: 1.5; max-width: 800px; margin: 0 auto;">
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Dark mode toggle functionality
+        (function() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const icon = themeToggle.querySelector('i');
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
